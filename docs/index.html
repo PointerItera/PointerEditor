@@ -837,6 +837,69 @@ details p { margin: 0; padding: 0 19px 18px; color: var(--muted); font-size: .78
   .reveal { opacity: 1; transform: none; }
 }
 </style>
+<style>
+/* 版本与维护状态 */
+.versions { padding-top: 0; }
+.versions-card {
+  position: relative;
+  padding: 38px 40px 34px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(165deg, rgba(255,255,255,.97), rgba(238,246,255,.86));
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.versions-card::before {
+  content: "";
+  position: absolute;
+  top: -140px;
+  right: -90px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(99,168,255,.18), transparent 68%);
+  pointer-events: none;
+}
+.versions-card .section-head { position: relative; margin-bottom: 26px; }
+.version-summary { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+.version-summary-card {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255,255,255,.84);
+}
+.version-summary-label { display: block; margin-bottom: 8px; color: var(--blue); font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
+.version-summary-card strong { display: block; margin-bottom: 7px; color: var(--ink); font-size: 1.02rem; line-height: 1.35; }
+.version-summary-card p { margin: 0; color: var(--muted); font-size: .72rem; line-height: 1.75; }
+.version-table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.version-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: .76rem; }
+.version-table th {
+  padding: 13px 16px;
+  background: #f2f7ff;
+  color: #5f7fa8;
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-align: left;
+  white-space: nowrap;
+}
+.version-table td { padding: 14px 16px; border-top: 1px solid var(--line); color: var(--ink-soft); line-height: 1.65; vertical-align: top; }
+.version-table td:first-child { color: var(--ink); font-weight: 800; white-space: nowrap; }
+.version-table tr.current-row { background: rgba(232, 242, 255, .48); }
+.version-status { display: inline-flex; align-items: center; padding: 4px 9px; border-radius: 999px; font-size: .63rem; font-weight: 800; white-space: nowrap; }
+.version-status.active { border: 1px solid #b6e9cf; background: #e6f8ef; color: #0c7a4e; }
+.version-status.beta { border: 1px solid #bcd7ff; background: #e8f2ff; color: #1d4fb3; }
+.version-status.eol { border: 1px solid #dce5f0; background: #f1f5fa; color: #7286a0; }
+.version-footnote { position: relative; margin: 14px 0 0; color: var(--muted); font-size: .7rem; line-height: 1.75; }
+.version-footnote a { color: var(--blue); font-weight: 700; }
+@media (max-width: 900px) {
+  .versions-card { padding: 30px 24px 26px; }
+  .version-summary { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .version-table { min-width: 640px; }
+}
+</style>
 </head>
 <body>
 <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
@@ -857,6 +920,7 @@ details p { margin: 0; padding: 0 19px 18px; color: var(--muted); font-size: .78
       <a href="./editor/editor.html">网页版</a>
       <a href="./extensions/">扩展商店</a>
       <a href="./docs/">文档</a>
+      <a href="#versions">版本</a>
       <a href="#download">下载</a>
     </nav>
     <div class="nav-actions">
@@ -1089,6 +1153,105 @@ details p { margin: 0; padding: 0 19px 18px; color: var(--muted); font-size: .78
     </div>
   </section>
 
+  <section class="section versions" id="versions">
+    <div class="container">
+      <div class="versions-card reveal">
+        <div class="section-head">
+          <span class="section-kicker">VERSIONS</span>
+          <h2>版本说明与维护状态</h2>
+          <p>PointerEditor 目前只维护两条线：当前稳定版 0.2.4.1 和当前测试版 0.3.0 Beta2。其余版本已停止维护，安装包仍保留在 GitHub Releases，但不再提供修复。</p>
+        </div>
+        <div class="version-summary">
+          <div class="version-summary-card">
+            <span class="version-summary-label">当前稳定版</span>
+            <strong>0.2.4.1</strong>
+            <p>安全维护至 v0.3.0 正式版发布后 30 天（约 2027-01-18），只修安全、数据丢失和协作不可用问题。</p>
+          </div>
+          <div class="version-summary-card">
+            <span class="version-summary-label">当前测试版</span>
+            <strong>0.3.0 Beta2</strong>
+            <p>工作区背景、深浅色主题、云空间和 PointerE 账号中心。只修阻塞问题，正式版发布后停止维护。</p>
+          </div>
+          <div class="version-summary-card">
+            <span class="version-summary-label">维护策略</span>
+            <strong>稳定版 + 最新 Beta</strong>
+            <p>0.x 不提供 LTS；旧版安装包只做存档，不再发补丁。升级前建议先备份作品。</p>
+          </div>
+        </div>
+        <div class="version-table-wrap">
+          <table class="version-table">
+            <thead>
+              <tr><th>版本</th><th>发布时间</th><th>维护状态</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0.3.0 Beta2</td>
+                <td>2026-11-21</td>
+                <td><span class="version-status beta">测试中</span></td>
+                <td>当前测试版。工作区背景、深浅色主题、云空间、PointerE 账号中心；只修阻塞和数据丢失问题，正式版发布后停止维护。</td>
+              </tr>
+              <tr class="current-row">
+                <td>0.2.4.1</td>
+                <td>2026-11-21</td>
+                <td><span class="version-status active">维护中</span></td>
+                <td>当前稳定版。安全维护至 v0.3.0 正式版发布后 30 天（约 2027-01-18），只修安全、数据丢失和协作不可用问题。</td>
+              </tr>
+              <tr>
+                <td>0.3.0 Beta1</td>
+                <td>2026-11-21</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>由 Beta2 取代；Beta 版本不做长期维护。</td>
+              </tr>
+              <tr>
+                <td>0.2.4</td>
+                <td>2026-11-18</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>由 0.2.4.1 补丁版取代，不再单独维护。</td>
+              </tr>
+              <tr>
+                <td>0.2.3</td>
+                <td>2026-11-18</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>由 0.2.4 / 0.2.4.1 取代。</td>
+              </tr>
+              <tr>
+                <td>0.2.2-safety</td>
+                <td>2026-11-18</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>安全修复已并入 0.2.3 及以后版本，单独维护会漏掉后续修复。</td>
+              </tr>
+              <tr>
+                <td>0.2.2</td>
+                <td>2026-11-17</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>由 0.2.2-safety / 0.2.3 取代。</td>
+              </tr>
+              <tr>
+                <td>0.2.1</td>
+                <td>2026-11-17</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>扩展库、文件关联等实现已被后续版本重做。</td>
+              </tr>
+              <tr>
+                <td>0.2.0</td>
+                <td>2026-11-17</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>由 0.2.1 及以后版本取代。</td>
+              </tr>
+              <tr>
+                <td>0.1.0</td>
+                <td>2026-11-16</td>
+                <td><span class="version-status eol">已停止维护</span></td>
+                <td>初始版本，含 Android 测试 APK；接口和安全模型已过时。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="version-footnote">最后更新：2026-11-22。旧版本仍可在 <a href="https://github.com/PointerItera/PointerEditor/releases" target="_blank" rel="noreferrer">GitHub Releases</a> 下载，仅用于存档和复现，不再接受问题修复。</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="faq" style="padding-top:0">
     <div class="container">
       <div class="section-head reveal">
@@ -1129,6 +1292,7 @@ details p { margin: 0; padding: 0 19px 18px; color: var(--muted); font-size: .78
         <a href="https://vable.ctspace.xyz/register" target="_blank" rel="noreferrer">PointerE 注册</a>
         <a href="https://forum.ctspace.xyz" target="_blank" rel="noreferrer">创客次元</a>
         <a href="https://www.ctspace.xyz" target="_blank" rel="noreferrer">指针迭代官网</a>
+        <a href="#versions">版本</a>
         <a href="#download">下载</a>
       </nav>
     </div>
